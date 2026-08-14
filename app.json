@@ -1,25 +1,41 @@
 {
   "expo": {
-    "name": "SalahCoach",
-    "slug": "SalahCoach",
+    "name": "Salah Coach",
+    "slug": "salah-coach",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
+    "scheme": "salahcoach",
+    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.salahcoach.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Salah Coach uses the camera on-device only to coach your practice posture. Nothing is recorded or uploaded.",
+        "NSMicrophoneUsageDescription": "Salah Coach does not record audio."
+      }
     },
     "android": {
+      "package": "com.salahcoach.app",
+      "permissions": ["CAMERA"],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0D1F17",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Salah Coach uses the camera on-device only to coach practice posture. Nothing is recorded or uploaded."
+        }
+      ]
+    ]
   }
 }
